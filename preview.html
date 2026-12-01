@@ -48,11 +48,11 @@ a{color:inherit;text-decoration:none}
 .pic{display:block;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:var(--ph);position:relative}
 .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 a:hover .pic img{transform:scale(1.03)}
-.fb{position:absolute;inset:0;padding:22px;display:flex;align-items:flex-end;color:#fff;font:800 clamp(20px,2.2vw,28px)/1.15 var(--d);letter-spacing:-.01em}
 .cover{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,48px);padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--hair);align-items:center}
 .cover h2{font:800 clamp(32px,4.4vw,56px)/1.08 var(--d);letter-spacing:-.02em;margin:10px 0 16px;text-wrap:balance}
 .cover p{font-size:18px;color:var(--body);max-width:46ch;margin:0 0 14px}
-.cover .fb{font-size:clamp(28px,3.4vw,44px)}
+.cover.solo{grid-template-columns:1fr}
+.card h4:first-child,.lead h4:first-child{margin-top:0}
 .sec{padding:clamp(32px,4vw,48px) 0 0}
 .sh{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:24px}
 .sh h3{font:800 clamp(26px,3vw,34px)/1 var(--d);margin:0;letter-spacing:-.01em}
@@ -115,8 +115,7 @@ footer{margin-top:clamp(40px,6vw,64px);border-top:3px solid var(--ink);padding:1
   const tags = x => (x.tags || []).length ? `<div class="tags">${x.tags.map(t => `<span>#${esc(t)}</span>`).join("")}</div>` : "";
   const pic = x => {
     const img = https(x.image);
-    const fb = `<div class="fb" style="background:var(--${esc(x.kind)})"${img ? " hidden" : ""}>${esc(x.title)}</div>`;
-    return `<span class="pic">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}${fb}</span>`;
+    return img ? `<span class="pic"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>` : "";
   };
   const link = (x, inner, cls = "") => {
     const u = https(x.url);
@@ -136,7 +135,9 @@ footer{margin-top:clamp(40px,6vw,64px);border-top:3px solid var(--ink);padding:1
     if (cover) {
       const u = https(cover.url);
       const text = `<div>${kind(cover)}<h2>${esc(cover.title)}</h2>${cover.summary ? `<p>${esc(cover.summary)}</p>` : ""}${meta(cover)}${tags(cover)}</div>`;
-      $c.innerHTML = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${text}</a><a href="${esc(u)}" target="_blank" rel="noopener" tabindex="-1">${pic(cover)}</a>` : text + pic(cover);
+      const p = pic(cover);
+      $c.classList.toggle("solo", !p);
+      $c.innerHTML = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${text}</a>${p ? `<a href="${esc(u)}" target="_blank" rel="noopener" tabindex="-1">${p}</a>` : ""}` : text + p;
     }
 
     for (const k of ["trend", "interaction"]) {
@@ -159,8 +160,9 @@ footer{margin-top:clamp(40px,6vw,64px);border-top:3px solid var(--ink);padding:1
   document.addEventListener("error", e => {
     const img = e.target;
     if (img.tagName === "IMG" && img.parentElement?.classList.contains("pic")) {
-      const fb = img.parentElement.querySelector(".fb"); if (fb) fb.hidden = false;
-      img.remove();
+      const p = img.parentElement, a = p.parentElement;
+      p.remove();
+      if (a && a.parentElement && a.parentElement.id === "cover" && !a.children.length) { a.remove(); document.getElementById("cover").classList.add("solo"); }
     }
   }, true);
 
