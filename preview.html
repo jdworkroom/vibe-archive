@@ -111,7 +111,7 @@ footer{margin-top:clamp(40px,6vw,64px);border-top:3px solid var(--ink);padding:1
   let items = [];
 
   const kind = x => `<span class="kind" style="color:var(--${esc(x.kind)})">${NAME[x.kind] || ""}</span>`;
-  const meta = x => `<div class="meta">${esc(x.source)}${x.source && dateOf(x) ? " · " : ""}${fmt(x.published)}</div>`;
+  const meta = x => `<div class="meta">${esc(x.source)}${x.source && x.published ? " · " : ""}${fmt(x.published)}</div>`;
   const tags = x => (x.tags || []).length ? `<div class="tags">${x.tags.map(t => `<span>#${esc(t)}</span>`).join("")}</div>` : "";
   const pic = x => {
     const img = https(x.image);
