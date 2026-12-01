@@ -4,184 +4,177 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vibe Archive</title>
-<meta name="description" content="바이브 코딩 트렌드, 인사이트 글, 인터랙션 레퍼런스를 모아두는 아카이브">
+<meta name="description" content="바이브 코딩 트렌드, 읽을거리, 인터랙션 레퍼런스 아카이브">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;600&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
+/* VOICE: 조용한 에디토리얼 매거진
+   IDEA: 월간지 지면 — 제호, 커버 스토리, 섹션별 지면
+   PICTURE: 원문 대표 이미지, 없으면 종류 색 타이포 커버
+   COLOUR/TYPE: 흰 지면 + 먹색, 종류별 파랑·빨강·초록 / Red Hat Display + Noto Sans KR
+   LAYOUT: 제호 → 내비 → 커버 → 트렌드 3열 → 읽을거리 리드+목록 → 인터랙션 3열 */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0e1014);
-  --ink:light-dark(#14161c,#eef0f4);
-  --mute:light-dark(#6b7080,#9298a8);
-  --line:light-dark(#e7e8ec,#23262e);
-  --soft:light-dark(#f4f5f8,#171a21);
-  --trend:#3b4fd8;
-  --insight:#e8452c;
-  --interaction:#1f9e8f;
-  --sans:"Red Hat Text","Noto Sans KR",system-ui,sans-serif;
-  --display:"Red Hat Display","Noto Sans KR",system-ui,sans-serif;
+  --bg:light-dark(#ffffff,#0f1115);
+  --ink:light-dark(#111318,#eef0f4);
+  --body:light-dark(#3a3e48,#c3c7d1);
+  --mute:light-dark(#6a6f7c,#8f95a3);
+  --hair:light-dark(#e3e4e8,#262a33);
+  --ph:light-dark(#f2f3f6,#191c23);
+  --trend:light-dark(#3b4fd8,#7d8cff);
+  --insight:light-dark(#e8452c,#ff7a5f);
+  --interaction:light-dark(#1f9e8f,#4fc1b3);
+  --d:"Red Hat Display","Noto Sans KR",system-ui,sans-serif;
+  --t:"Red Hat Text","Noto Sans KR",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{--trend:#7d8cff;--insight:#ff7a5f;--interaction:#4fc1b3}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:880px;margin:0 auto;padding:0 max(5vw,18px)}
-header{padding:56px 0 28px}
-h1{font:800 clamp(36px,6vw,52px)/1.05 var(--display);margin:0 0 12px;letter-spacing:-.02em}
-.lede{margin:0;color:var(--mute);max-width:56ch}
-.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--mute)}
-.stats b{display:block;font:700 26px/1.1 var(--display);color:var(--ink)}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{font:500 15px var(--sans);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.tab small{opacity:.6;font-size:13px}
-.search{margin-top:10px;width:100%;font:16px var(--sans);padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
-.search:focus,.tab:focus-visible,.chip:focus-visible{outline:2px solid var(--trend);outline-offset:2px}
-.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
-.chip{flex:none;font:13px var(--sans);border:0;background:var(--soft);color:var(--mute);border-radius:6px;padding:6px 10px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-main{padding:8px 0 80px}
-.month{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding-top:30px}
-.month h2{font:700 15px/1.3 var(--display);margin:4px 0 0;color:var(--mute);position:sticky;top:150px;align-self:start}
-.item{padding:18px 0;border-top:1px solid var(--line)}
-.item:first-child{border-top:0;padding-top:0}
-.kind{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
-.kind i{width:8px;height:8px;border-radius:50%}
-.item h3{font:700 19px/1.35 var(--display);margin:6px 0 4px;text-wrap:balance}
-.item h3 a{text-decoration:none}
-.item h3 a:hover{text-decoration:underline;text-underline-offset:3px}
-.meta{font-size:14px;color:var(--mute)}
-.sum{margin:8px 0 0;max-width:64ch}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tags span{font-size:13px;color:var(--mute);background:var(--soft);padding:2px 8px;border-radius:5px}
-.note{padding:48px 0;color:var(--mute);text-align:center}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--mute)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--t);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.mast{font:900 clamp(56px,11vw,152px)/.9 var(--d);letter-spacing:-.045em;margin:clamp(28px,5vw,56px) 0 clamp(12px,2vw,18px)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+.nav nav{display:flex;gap:clamp(14px,2.5vw,28px);font-weight:600;font-size:15px;flex-wrap:wrap}
+.nav nav a{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.nav nav i{width:9px;height:9px;border-radius:50%}
+.nav input{font:16px var(--t);border:0;border-bottom:1px solid var(--hair);background:transparent;color:var(--ink);padding:6px 2px;width:min(240px,40vw)}
+.nav input:focus{outline:none;border-color:var(--ink)}
+.kind{font-size:13px;font-weight:600}
+.meta{font-size:13px;color:var(--mute)}
+.tags{font-size:12px;color:var(--mute);margin-top:8px}
+.tags span{margin-right:8px}
+.pic{display:block;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:var(--ph);position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+a:hover .pic img{transform:scale(1.03)}
+.cover{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,48px);padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--hair);align-items:center}
+.cover h2{font:800 clamp(32px,4.4vw,56px)/1.08 var(--d);letter-spacing:-.02em;margin:10px 0 16px;text-wrap:balance}
+.cover p{font-size:18px;color:var(--body);max-width:46ch;margin:0 0 14px}
+.cover.solo{grid-template-columns:1fr}
+.card h4:first-child,.lead h4:first-child{margin-top:0}
+.sec{padding:clamp(32px,4vw,48px) 0 0}
+.sh{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:24px}
+.sh h3{font:800 clamp(26px,3vw,34px)/1 var(--d);margin:0;letter-spacing:-.01em}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
+.card h4{font:700 21px/1.3 var(--d);margin:12px 0 6px;text-wrap:balance}
+.card p{margin:0;color:var(--body);font-size:15px}
+.card .meta{margin-top:12px}
+.read{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,48px)}
+.lead h4{font:800 clamp(26px,3vw,38px)/1.12 var(--d);margin:16px 0 10px;letter-spacing:-.01em}
+.lead p{font-size:17px;color:var(--body);margin:0 0 10px}
+.row{display:block;padding:16px 0;border-top:1px solid var(--hair)}
+.row:first-child{border-top:0;padding-top:0}
+.row h5{font:700 19px/1.35 var(--d);margin:4px 0 0}
+.row:hover h5,.card:hover h4,.lead:hover h4,.cover a:hover h2{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.note{padding:56px 0;color:var(--mute);text-align:center}
+footer{margin-top:clamp(40px,6vw,64px);border-top:3px solid var(--ink);padding:18px 0 40px;font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:860px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
-  header{padding-top:36px}
-  .month{grid-template-columns:1fr;gap:6px}
-  .month h2{position:static}
+  .cover,.read{grid-template-columns:1fr}
+  .cover .pic{order:-1}
+  .g3{grid-template-columns:1fr;gap:32px}
+  .nav .w{flex-wrap:wrap}.nav input{width:100%}
 }
+@media(prefers-reduced-motion:reduce){.pic img{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Vibe Archive</h1>
-    <p class="lede">바이브 코딩과 AI 활용 트렌드, 읽어볼 만한 인사이트 글, 직접 만들 때 쓸 인터랙션 레퍼런스를 모아두는 곳.</p>
-    <div class="stats" id="stats"></div>
-  </header>
-</div>
-<div class="bar">
-  <div class="wrap">
-    <div class="tabs" id="tabs" role="group" aria-label="종류"></div>
-    <input class="search" id="q" type="search" placeholder="제목, 요약, 출처 검색" aria-label="검색">
-    <div class="chips" id="chips" role="group" aria-label="태그"></div>
-  </div>
-</div>
-<div class="wrap">
-  <main id="list"><p class="note">불러오는 중…</p></main>
-  <footer>Vibe Coding Lab · 새 자료는 계속 추가돼요</footer>
+<div class="w"><div class="mast">Vibe Archive</div></div>
+<div class="nav"><div class="w">
+  <nav aria-label="섹션">
+    <a href="#trend"><i style="background:var(--trend)"></i>트렌드</a>
+    <a href="#insight"><i style="background:var(--insight)"></i>읽을거리</a>
+    <a href="#interaction"><i style="background:var(--interaction)"></i>인터랙션</a>
+  </nav>
+  <input id="q" type="search" placeholder="검색" aria-label="검색">
+</div></div>
+<div class="w">
+  <section class="cover" id="cover" hidden></section>
+  <section class="sec" id="trend" hidden><div class="sh"><h3>트렌드</h3></div><div class="g3"></div></section>
+  <section class="sec" id="insight" hidden><div class="sh"><h3>읽을거리</h3></div><div class="read"><div class="lead-wrap"></div><div class="list"></div></div></section>
+  <section class="sec" id="interaction" hidden><div class="sh"><h3>인터랙션</h3></div><div class="g3"></div></section>
+  <p class="note" id="note">불러오는 중…</p>
+  <footer>Vibe Archive</footer>
 </div>
 <script>
 {
-  const URL_ = "https://eeqtnprxjpjdxpddbftk.supabase.co/rest/v1/va_items?select=*&order=added_at.desc";
+  const API = "https://eeqtnprxjpjdxpddbftk.supabase.co/rest/v1/va_items?select=*&order=added_at.desc";
   const KEY = "sb_publishable_bK0kMvx3kpj6TfqSllUjOg_IrXxqbmx";
-  const KINDS = [
-    {id:"all", label:"전체"},
-    {id:"trend", label:"트렌드", color:"var(--trend)"},
-    {id:"insight", label:"인사이트", color:"var(--insight)"},
-    {id:"interaction", label:"인터랙션", color:"var(--interaction)"}
-  ];
-  const KIND_MAP = Object.fromEntries(KINDS.map(k => [k.id, k]));
+  const NAME = {trend:"트렌드", insight:"읽을거리", interaction:"인터랙션"};
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const safeUrl = u => typeof u === "string" && u.startsWith("https://") ? u : null;
-  const state = {kind:"all", tag:null, q:""};
+  const https = u => typeof u === "string" && u.startsWith("https://") ? u : "";
+  const dateOf = x => x.published || (x.added_at || "").slice(0, 10);
+  const fmt = d => d ? d.replaceAll("-", ".") : "";
+  const byDate = (a, b) => (dateOf(b) || "").localeCompare(dateOf(a) || "");
   let items = [];
 
-  const $tabs = document.getElementById("tabs");
-  const $chips = document.getElementById("chips");
-  const $list = document.getElementById("list");
-  const $stats = document.getElementById("stats");
-  const $q = document.getElementById("q");
+  const kind = x => `<span class="kind" style="color:var(--${esc(x.kind)})">${NAME[x.kind] || ""}</span>`;
+  const meta = x => `<div class="meta">${esc(x.source)}${x.source && x.published ? " · " : ""}${fmt(x.published)}</div>`;
+  const tags = x => (x.tags || []).length ? `<div class="tags">${x.tags.map(t => `<span>#${esc(t)}</span>`).join("")}</div>` : "";
+  const pic = x => {
+    const img = https(x.image);
+    return img ? `<span class="pic"><img src="${esc(img)}" data-id="${esc(x.id)}" alt="" referrerpolicy="no-referrer"></span>` : "";
+  };
+  const link = (x, inner, cls = "") => {
+    const u = https(x.url);
+    return u ? `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+  };
+  const card = x => link(x, `${pic(x)}<h4>${esc(x.title)}</h4>${x.summary ? `<p>${esc(x.summary)}</p>` : ""}${meta(x)}${tags(x)}`, "card");
 
-  const dateOf = it => it.published || (it.added_at || "").slice(0, 10);
-  const monthLabel = d => { if (!d) return "날짜 없음"; const [y, m] = d.split("-"); return `${y}년 ${Number(m)}월`; };
-  const fmtDate = d => d ? d.replaceAll("-", ".") : "";
+  function render() {
+    const q = document.getElementById("q").value.trim().toLowerCase();
+    const list = items.filter(x => !q || [x.title, x.summary, x.source, ...(x.tags || [])].join(" ").toLowerCase().includes(q)).sort(byDate);
+    const cover = q ? null : (list.find(x => https(x.image)) || list[0]);
+    const rest = list.filter(x => x !== cover);
+    const has = x => https(x.image) ? 1 : 0;
+    const of = k => rest.filter(x => x.kind === k).sort((a, b) => has(b) - has(a));
 
-  function filtered() {
-    const q = state.q.trim().toLowerCase();
-    return items.filter(it =>
-      (state.kind === "all" || it.kind === state.kind) &&
-      (!state.tag || (it.tags || []).includes(state.tag)) &&
-      (!q || [it.title, it.summary, it.source, ...(it.tags || [])].join(" ").toLowerCase().includes(q))
-    );
+    const $c = document.getElementById("cover");
+    $c.hidden = !cover;
+    if (cover) {
+      const u = https(cover.url);
+      const text = `<div>${kind(cover)}<h2>${esc(cover.title)}</h2>${cover.summary ? `<p>${esc(cover.summary)}</p>` : ""}${meta(cover)}${tags(cover)}</div>`;
+      const p = pic(cover);
+      $c.classList.toggle("solo", !p);
+      $c.innerHTML = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${text}</a>${p ? `<a href="${esc(u)}" target="_blank" rel="noopener" tabindex="-1">${p}</a>` : ""}` : text + p;
+    }
+
+    for (const k of ["trend", "interaction"]) {
+      const s = document.getElementById(k), arr = of(k);
+      s.hidden = !arr.length;
+      s.querySelector(".g3").innerHTML = arr.map(card).join("");
+    }
+
+    const ins = of("insight"), $i = document.getElementById("insight");
+    $i.hidden = !ins.length;
+    const lead = ins.find(x => https(x.image)) || ins[0];
+    $i.querySelector(".lead-wrap").innerHTML = lead ? link(lead, `${pic(lead)}<h4>${esc(lead.title)}</h4>${lead.summary ? `<p>${esc(lead.summary)}</p>` : ""}${meta(lead)}`, "lead") : "";
+    $i.querySelector(".list").innerHTML = ins.filter(x => x !== lead).map(x => link(x, `${meta(x)}<h5>${esc(x.title)}</h5>`, "row")).join("");
+
+    const $n = document.getElementById("note");
+    $n.hidden = list.length > 0;
+    $n.textContent = items.length ? "찾는 자료가 없어요." : "아직 자료가 없어요.";
   }
 
-  function renderTabs() {
-    $tabs.innerHTML = KINDS.map(k => {
-      const n = k.id === "all" ? items.length : items.filter(i => i.kind === k.id).length;
-      return `<button class="tab" data-kind="${k.id}" aria-pressed="${state.kind === k.id}">${k.color ? `<i style="background:${k.color}"></i>` : ""}${k.label} <small>${n}</small></button>`;
-    }).join("");
-  }
+  let rt;
+  document.addEventListener("error", e => {
+    const img = e.target;
+    if (img.tagName === "IMG" && img.parentElement?.classList.contains("pic")) {
+      const it = items.find(x => String(x.id) === img.dataset.id);
+      if (it) it.image = "";
+      clearTimeout(rt); rt = setTimeout(render, 60);
+    }
+  }, true);
 
-  function renderChips() {
-    const pool = items.filter(i => state.kind === "all" || i.kind === state.kind);
-    const counts = {};
-    pool.forEach(i => (i.tags || []).forEach(t => counts[t] = (counts[t] || 0) + 1));
-    const tags = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-    if (state.tag && !tags.includes(state.tag)) state.tag = null;
-    $chips.innerHTML = tags.map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${state.tag === t}">#${esc(t)}</button>`).join("");
-  }
+  let t; document.getElementById("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 150); });
 
-  function renderStats() {
-    const latest = items.map(dateOf).filter(Boolean).sort().pop();
-    const src = new Set(items.map(i => i.source).filter(Boolean)).size;
-    $stats.innerHTML = `<div><b>${items.length}</b>자료</div><div><b>${src}</b>출처</div>${latest ? `<div><b>${fmtDate(latest)}</b>최근 자료</div>` : ""}`;
-  }
-
-  function renderList() {
-    const list = filtered().sort((a, b) => (dateOf(b) || "").localeCompare(dateOf(a) || ""));
-    if (!list.length) { $list.innerHTML = `<p class="note">${items.length ? "조건에 맞는 자료가 없어요." : "아직 자료가 없어요."}</p>`; return; }
-    const groups = [];
-    list.forEach(it => {
-      const key = (dateOf(it) || "").slice(0, 7);
-      let g = groups.find(x => x.key === key);
-      if (!g) groups.push(g = {key, label: monthLabel(dateOf(it)), items: []});
-      g.items.push(it);
-    });
-    $list.innerHTML = groups.map(g => `
-      <section class="month">
-        <h2>${esc(g.label)}</h2>
-        <div>${g.items.map(it => {
-          const k = KIND_MAP[it.kind] || KINDS[0];
-          const u = safeUrl(it.url);
-          const title = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
-          return `<article class="item">
-            <span class="kind" style="color:${k.color || "inherit"}"><i style="background:${k.color || "currentColor"}"></i>${k.label}</span>
-            <h3>${title}</h3>
-            <div class="meta">${esc(it.source)}${it.source && dateOf(it) ? " · " : ""}${it.published ? "" : "추가 "}${fmtDate(dateOf(it))}</div>
-            ${it.summary ? `<p class="sum">${esc(it.summary)}</p>` : ""}
-            ${(it.tags || []).length ? `<div class="tags">${it.tags.map(t => `<span>#${esc(t)}</span>`).join("")}</div>` : ""}
-          </article>`;
-        }).join("")}</div>
-      </section>`).join("");
-  }
-
-  function render() { renderTabs(); renderChips(); renderList(); }
-
-  $tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.kind = b.dataset.kind; render(); });
-  $chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.tag = state.tag === b.dataset.tag ? null : b.dataset.tag; renderChips(); renderList(); });
-  let t; $q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.q = $q.value; renderList(); }, 120); });
-
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 10000);
-  fetch(URL_, {headers: {apikey: KEY}, signal: ctrl.signal})
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 10000);
+  fetch(API, {headers: {apikey: KEY}, signal: ctrl.signal})
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => { clearTimeout(timer); items = Array.isArray(data) ? data : []; renderStats(); render(); })
-    .catch(() => { clearTimeout(timer); $list.innerHTML = `<p class="note">자료를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>`; });
+    .then(d => { clearTimeout(timer); items = Array.isArray(d) ? d : []; render(); })
+    .catch(() => { clearTimeout(timer); document.getElementById("note").textContent = "자료를 불러오지 못했어요. 잠시 후 새로고침해 주세요."; });
 }
 </script>
 </body>
