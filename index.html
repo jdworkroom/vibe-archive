@@ -162,7 +162,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
           return `<article class="item">
             <span class="kind" style="color:${k.color || "inherit"}"><i style="background:${k.color || "currentColor"}"></i>${k.label}</span>
             <h3>${title}</h3>
-            <div class="meta">${esc(it.source)}${it.source && dateOf(it) ? " · " : ""}${fmtDate(dateOf(it))}</div>
+            <div class="meta">${esc(it.source)}${it.source && dateOf(it) ? " · " : ""}${it.published ? "" : "추가 "}${fmtDate(dateOf(it))}</div>
             ${it.summary ? `<p class="sum">${esc(it.summary)}</p>` : ""}
             ${(it.tags || []).length ? `<div class="tags">${it.tags.map(t => `<span>#${esc(t)}</span>`).join("")}</div>` : ""}
           </article>`;
